@@ -4,9 +4,16 @@
   "version": "0.0.0",
   "type": "module",
   "devDependencies": {
+    "extension": "^4.6.0",
     "playwright": "^1.47.0"
   },
   "scripts": {
+    "dev": "extension dev",
+    "dev:firefox": "extension dev --browser=firefox",
+    "dev:edge": "extension dev --browser=edge",
+    "build": "extension build --browser=chrome --zip",
+    "build:firefox": "extension build --browser=firefox --zip",
+    "build:edge": "extension build --browser=edge --zip",
     "shots:install": "npx playwright install chromium",
     "shots:serve": "npx --yes http-server . -p 5500 -c-1 --silent",
     "shots:full": "node scripts/capture_screenshots.mjs --variant=full --base=http://localhost:5500 --width=1280 --height=800 --langs=zh-CN,zh-TW,en,ru --out=assets/screenshots",
